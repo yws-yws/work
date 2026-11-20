@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的星仓｜星际商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="container inner">
+            <div class="left-area">
+                <div class="logo">🌌星际商城</div>
+                <span class="wallet-box"><span id="walletNum">¥0</span><span class="wallet-word">钱包</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="warehouse.html">我的星仓</a>
+                <span id="userBox"></span>
+                <button class="earn-btn" onclick="earnMoney()">赚钱</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-area">
+            <h2>我的星仓</h2>
+            <p style="color:#94a3b8;margin-bottom:20px;">这里存放你已经买下的星球</p>
+        </div>
+
+        <div class="goods-grid" id="warehouseGrid"></div>
+
+        <div id="emptyTip" class="empty-text" style="display:none;">
+            你还没有购买任何星球<br>
+            <a href="index.html" class="back-btn" style="margin-top:20px;">前往商城首页</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>期末网页作业｜星际星球商城 ©2026</p>
+    </footer>
+
+<script src="data.js"></script>
+<script>
+renderNav();
+
+function renderWarehouse() {
+    const grid = document.getElementById("warehouseGrid");
+    const emptyTip = document.getElementById("emptyTip");
+    const soldList = getSoldList();
+
+    grid.innerHTML = "";
+
+    if (!getLoginUser()) {
+        emptyTip.style.display = "block";
+        emptyTip.innerHTML = "你还未登录，登录后才能查看你的星仓<br><a href=\"login.html\" class=\"back-btn\" style=\"margin-top:20px;\">前往登录</a>";
+        return;
+    }
+
+    if (soldList.length === 0) {
+        emptyTip.style.display = "block";
+        return;
+    }
+
+    emptyTip.style.display = "none";
+
+    const myPlanets = planetData.filter(p => soldList.includes(p.id));
+
+    myPlanets.forEach(planet => {
+        const card = document.createElement("div");
+        card.className = "goods-card";
+
+        card.innerHTML = `
+            <img class="goods-img" src="${planet.img}" alt="${planet.title}">
+            <div class="goods-info">
+                <div class="goods-title">${planet.title}</div>
+                <div class="goods-desc">${planet.desc}</div>
+                <div class="goods-price">${planet.price}</div>
+            </div>
+            <div class="goods-sell">
+                <button class="sell-btn" onclick="sellPlanet('${planet.id}')">出售 · 返还90%</button>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+renderWarehouse();
+</script>
+</body>
+</html>

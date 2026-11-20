@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际商城｜星球专卖店</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="container inner">
+            <div class="left-area">
+                <div class="logo">🌌星际商城</div>
+                <span class="wallet-box"><span id="walletNum">¥0</span><span class="wallet-word">钱包</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="warehouse.html">我的星仓</a>
+                <span id="userBox"></span>
+                <button class="earn-btn" onclick="earnMoney()">赚钱</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-area">
+            <h2>浩瀚宇宙，挑选属于你的星球✨</h2>
+            <div class="search-box">
+                <input id="searchInput" type="text" placeholder="搜索星球名称">
+                <button id="searchBtn">星际搜索</button>
+            </div>
+        </div>
+
+        <div class="goods-grid" id="gridWrap"></div>
+    </div>
+
+    <footer>
+        <p>期末网页作业｜星际星球商城 ©2026</p>
+    </footer>
+
+<script src="data.js"></script>
+<script>
+renderNav();
+
+function renderPlanets(list) {
+    const grid = document.getElementById("gridWrap");
+    const soldList = getSoldList();
+    grid.innerHTML = "";
+
+    list.forEach(planet => {
+        const card = document.createElement("a");
+        card.className = "goods-card";
+        card.href = "detail.html?id=" + planet.id;
+
+        card.innerHTML = `
+            <img class="goods-img" src="${planet.img}" alt="${planet.title}">
+            <div class="goods-info">
+                <div class="goods-title">${planet.title}</div>
+                <div class="goods-desc">${planet.desc}</div>
+                <div class="goods-price">${planet.price}</div>
+            </div>
+            <div class="sold-tag" style="${soldList.includes(planet.id) ? 'display:block' : 'display:none'}">已售出</div>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+function searchPlanets() {
+    const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+    if (!keyword) {
+        renderPlanets(planetData);
+        return;
+    }
+
+    const result = planetData.filter(item =>
+        item.title.toLowerCase().includes(keyword) ||
+        item.desc.toLowerCase().includes(keyword)
+    );
+
+    renderPlanets(result);
+}
+
+document.getElementById("searchBtn").addEventListener("click", searchPlanets);
+document.getElementById("searchInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") searchPlanets();
+});
+
+renderPlanets(planetData);
+</script>
+</body>
+</html>

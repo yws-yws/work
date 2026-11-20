@@ -1,0 +1,432 @@
+4. style.css
+ 
+css
+  
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #03040c;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(40, 60, 130, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 75%, rgba(80, 30, 110, 0.10), transparent 42%),
+        #03040c;
+    background-attachment: fixed;
+    color: #e2e8f0;
+    padding-bottom: 60px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.top-nav {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 0;
+}
+
+.top-nav .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links a {
+    color: #a5b4fc;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #ddd;
+}
+
+.search-area {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.search-area h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.search-box {
+    display: flex;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    flex: 1;
+    height: 44px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+}
+
+.search-box button {
+    width: 110px;
+    height: 44px;
+    border: none;
+    background: #3b4b80;
+    color: white;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.goods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-bottom: 40px;
+}
+
+.goods-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    color: #e2e8f0;
+}
+
+.goods-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(148, 163, 248, 0.3);
+    box-shadow: 0 18px 55px rgba(60, 80, 180, 0.2);
+}
+
+.goods-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.goods-info {
+    padding: 18px;
+}
+
+.goods-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.goods-desc {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+}
+
+.goods-price {
+    font-size: 24px;
+    color: #93c5fd;
+    font-weight: bold;
+}
+
+.sold-tag {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 14px;
+    background: rgba(255, 80, 120, 0.95);
+    color: #fff;
+    font-size: 13px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+}
+
+.detail-wrap {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.detail-img {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.detail-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.detail-card h1 {
+    margin-bottom: 16px;
+}
+
+.detail-price {
+    font-size: 28px;
+    color: #93c5fd;
+    margin: 20px 0;
+}
+
+.buy-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 28px;
+    background: linear-gradient(90deg, #3b4b80, #5b6fd1);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    background: linear-gradient(90deg, #4a5aa6, #6c7fe6);
+}
+
+.buy-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.buy-tip {
+    margin-top: 14px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.buy-tip.sold {
+    color: #ff8fa3;
+}
+
+.buy-tip.success {
+    color: #8fffc4;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 26px;
+    background: #2e3b66;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+footer {
+    margin-top: 80px;
+    text-align: center;
+    color: #64748b;
+}
+
+.empty-text {
+    text-align: center;
+    padding: 60px 0;
+    color: #94a3b8;
+    font-size: 18px;
+}
+
+.login-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.login-card {
+    width: 380px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+    padding: 40px 34px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.login-card h2 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.login-card .login-sub {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    color: #a5b4fc;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.login-card input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: rgba(148, 163, 248, 0.6);
+}
+
+.login-card .login-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    background: linear-gradient(90deg, #3b4b80, #5b6fd1);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-card .login-btn:hover {
+    background: linear-gradient(90deg, #4a5aa6, #6c7fe6);
+}
+
+.login-card .login-tip {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.login-tabs {
+    display: flex;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.tab-btn {
+    flex: 1;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #3b4b80, #5b6fd1);
+    color: #fff;
+}
+
+.tab-btn:hover {
+    color: #e2e8f0;
+}
+
+.left-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.wallet-box {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: rgba(255, 215, 130, 0.10);
+    border: 1px solid rgba(255, 215, 130, 0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+#walletNum {
+    color: #ffd782;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.wallet-word {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.earn-btn {
+    margin-left: 14px;
+    padding: 6px 16px;
+    background: linear-gradient(90deg, #3b4b80, #5b6fd1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.earn-btn:hover {
+    background: linear-gradient(90deg, #4a5aa6, #6c7fe6);
+}
+
+.goods-sell {
+    padding: 0 18px 18px;
+}
+
+.sell-btn {
+    width: 100%;
+    padding: 10px 0;
+    background: rgba(255, 143, 163, 0.12);
+    border: 1px solid rgba(255, 143, 163, 0.4);
+    color: #ff8fa3;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sell-btn:hover {
+    background: rgba(255, 143, 163, 0.22);
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星球详情｜星际商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="container inner">
+            <div class="left-area">
+                <div class="logo">🌌星际商城</div>
+                <span class="wallet-box"><span id="walletNum">¥0</span><span class="wallet-word">钱包</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="warehouse.html">我的星仓</a>
+                <span id="userBox"></span>
+                <button class="earn-btn" onclick="earnMoney()">赚钱</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="detail-wrap">
+            <div>
+                <img id="planetImg" class="detail-img" alt="星球大图">
+            </div>
+            <div class="detail-card">
+                <h1 id="planetTitle"></h1>
+                <p>编号：<span id="planetNo"></span></p>
+                <div class="detail-price">售价：<span id="planetPrice"></span></div>
+                <p id="planetDesc"></p>
+                <br>
+                <p>库存：1 颗星球</p>
+
+                <div id="buyTip" class="buy-tip"></div>
+
+                <button id="buyBtn" class="buy-btn">立即购买</button>
+
+                <a class="back-btn" href="index.html">← 返回商城首页</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>期末网页作业｜星际星球商城 ©2026</p>
+    </footer>
+
+<script src="data.js"></script>
+<script>
+renderNav();
+
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+const planet = planetData.find(p => p.id === id);
+
+if (!planet) {
+    alert("未找到该星球信息");
+    location.href = "index.html";
+} else {
+    document.getElementById("planetImg").src = planet.img;
+    document.getElementById("planetTitle").innerText = planet.title;
+    document.getElementById("planetNo").innerText = planet.no;
+    document.getElementById("planetPrice").innerText = planet.price;
+    document.getElementById("planetDesc").innerText = planet.desc;
+}
+
+const buyBtn = document.getElementById("buyBtn");
+const buyTip = document.getElementById("buyTip");
+
+if (getSoldList().includes(id)) {
+    buyBtn.disabled = true;
+    buyTip.innerText = "你已经购买过这颗星球，可前往【我的星仓】查看。";
+    buyTip.className = "buy-tip sold";
+}
+
+buyBtn.addEventListener("click", function () {
+    const soldList = getSoldList();
+
+    if (soldList.includes(id)) {
+        buyTip.innerHTML = "这颗星球已经在你的星仓中。<a href=\"warehouse.html\" style=\"color:#8fffc4;\">前往查看</a>";
+        buyTip.className = "buy-tip sold";
+        return;
+    }
+
+    soldList.push(id);
+    saveSoldList(soldList);
+
+    buyBtn.disabled = true;
+    buyTip.innerHTML = "购买成功！已存入【我的星仓】。<a href=\"warehouse.html\" style=\"color:#8fffc4;\">立即查看</a>";
+    buyTip.className = "buy-tip success";
+});
+</script>
+</body>
+</html>

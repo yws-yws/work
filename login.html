@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录｜星际商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="container inner">
+            <div class="left-area">
+                <div class="logo">🌌星际商城</div>
+                <span class="wallet-box"><span id="walletNum">¥0</span><span class="wallet-word">钱包</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="warehouse.html">我的星仓</a>
+                <span id="userBox"></span>
+                <button class="earn-btn" onclick="earnMoney()">赚钱</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="login-wrap">
+            <div class="login-card">
+                <h2>星际商城账号</h2>
+                <div class="login-sub">欢迎回来，指挥官</div>
+
+                <div class="login-tabs">
+                    <button class="tab-btn active" id="tabLogin">登 录</button>
+                    <button class="tab-btn" id="tabRegister">注 册</button>
+                </div>
+
+                <div id="loginForm">
+                    <label>用户名</label>
+                    <input id="loginUser" type="text" placeholder="请输入用户名">
+
+                    <label>密码</label>
+                    <input id="loginPass" type="password" placeholder="请输入密码">
+
+                    <button id="loginBtn" class="login-btn">登 录</button>
+                </div>
+
+                <div id="registerForm" style="display:none;">
+                    <label>用户名</label>
+                    <input id="regUser" type="text" placeholder="请输入用户名">
+
+                    <label>密码</label>
+                    <input id="regPass" type="password" placeholder="请设置密码">
+
+                    <label>确认密码</label>
+                    <input id="regPass2" type="password" placeholder="请再次输入密码">
+
+                    <button id="regBtn" class="login-btn">注 册</button>
+                </div>
+
+                <div id="loginTip" class="login-tip"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>期末网页作业｜星际星球商城 ©2026</p>
+    </footer>
+
+<script src="data.js"></script>
+<script>
+renderNav();
+
+const tabLogin = document.getElementById("tabLogin");
+const tabRegister = document.getElementById("tabRegister");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const loginTip = document.getElementById("loginTip");
+
+function switchTab(tab) {
+    if (tab === "login") {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.style.display = "block";
+        registerForm.style.display = "none";
+        loginTip.innerText = "";
+    } else {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.style.display = "block";
+        loginForm.style.display = "none";
+        loginTip.innerText = "";
+    }
+}
+
+tabLogin.addEventListener("click", function () { switchTab("login"); });
+tabRegister.addEventListener("click", function () { switchTab("register"); });
+
+document.getElementById("loginBtn").addEventListener("click", function () {
+    const user = document.getElementById("loginUser").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+
+    if (!user || !pass) {
+        loginTip.style.color = "#ff8fa3";
+        loginTip.innerText = "请输入用户名和密码";
+        return;
+    }
+
+    saveLoginUser(user);
+
+    loginTip.style.color = "#8fffc4";
+    loginTip.innerText = "登录成功，正在进入商城...";
+
+    setTimeout(function () {
+        location.href = "index.html";
+    }, 800);
+});
+
+document.getElementById("regBtn").addEventListener("click", function () {
+    const user = document.getElementById("regUser").value.trim();
+    const pass = document.getElementById("regPass").value.trim();
+    const pass2 = document.getElementById("regPass2").value.trim();
+
+    if (!user || !pass || !pass2) {
+        loginTip.style.color = "#ff8fa3";
+        loginTip.innerText = "请填写完整的注册信息";
+        return;
+    }
+
+    if (pass !== pass2) {
+        loginTip.style.color = "#ff8fa3";
+        loginTip.innerText = "两次输入的密码不一致";
+        return;
+    }
+
+    saveLoginUser(user);
+
+    loginTip.style.color = "#8fffc4";
+    loginTip.innerText = "注册成功，请登录";
+
+    setTimeout(function () {
+        switchTab("login");
+        document.getElementById("loginUser").value = user;
+    }, 800);
+});
+</script>
+</body>
+</html>
