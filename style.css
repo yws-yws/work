@@ -430,3 +430,251 @@ footer {
 .sell-btn:hover {
     background: rgba(255, 143, 163, 0.22);
 }
+
+/* ========== 首页轮播图 ========== */
+
+.carousel {
+    position: relative;
+    margin-top: 24px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    position: relative;
+    height: 300px;
+    background: linear-gradient(135deg, #14224a, #1d1440);
+}
+
+/* 三张横幅不同的底色，图片加载失败时也不会露出空白 */
+.carousel-item:nth-child(1) {
+    background: linear-gradient(135deg, #16244e, #1c1442);
+}
+
+.carousel-item:nth-child(2) {
+    background: linear-gradient(135deg, #0f2b4a, #241a4d);
+}
+
+.carousel-item:nth-child(3) {
+    background: linear-gradient(135deg, #2a1740, #122a4a);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.6;
+}
+
+.carousel-text {
+    position: absolute;
+    left: 40px;
+    bottom: 44px;
+    z-index: 2;
+}
+
+.carousel-text h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #93c5fd, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.carousel-text p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(3, 4, 12, 0.55);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 3;
+    transition: all 0.25s ease;
+}
+
+.carousel-btn:hover {
+    background: rgba(91, 111, 209, 0.85);
+    border-color: rgba(148, 163, 248, 0.6);
+}
+
+.carousel-btn.prev {
+    left: 14px;
+}
+
+.carousel-btn.next {
+    right: 14px;
+}
+
+.carousel-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 3;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dot.active {
+    width: 24px;
+    border-radius: 999px;
+    background: #93c5fd;
+}
+
+/* ========== 响应式适配 ========== */
+
+/* 平板：列表两列，详情改上下排布 */
+@media (max-width: 900px) {
+    .top-nav .inner {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links a {
+        margin-left: 14px;
+        font-size: 14px;
+    }
+
+    .carousel-item {
+        height: 220px;
+    }
+
+    .carousel-text {
+        left: 20px;
+        bottom: 32px;
+    }
+
+    .carousel-text h3 {
+        font-size: 22px;
+    }
+
+    .goods-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .detail-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 24px;
+    }
+
+    .search-area h2 {
+        font-size: 26px;
+    }
+}
+
+/* 手机：列表单列，导航换行，卡片内间距收紧 */
+@media (max-width: 600px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    .carousel-item {
+        height: 170px;
+    }
+
+    .carousel-text {
+        left: 14px;
+        bottom: 26px;
+    }
+
+    .carousel-text h3 {
+        font-size: 18px;
+    }
+
+    .carousel-text p {
+        font-size: 12px;
+    }
+
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .search-area {
+        margin: 24px 0;
+    }
+
+    .search-area h2 {
+        font-size: 20px;
+    }
+
+    .search-box input,
+    .search-box button {
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .search-box button {
+        width: 92px;
+    }
+
+    .earn-btn {
+        margin-left: 8px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .goods-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .goods-img {
+        height: 170px;
+    }
+
+    .goods-price {
+        font-size: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 28px 20px;
+    }
+
+    .detail-card {
+        padding: 20px;
+    }
+
+    .detail-price {
+        font-size: 22px;
+    }
+}

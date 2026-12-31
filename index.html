@@ -23,6 +23,39 @@
     </div>
 
     <div class="container">
+        <div class="carousel" id="carousel">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/banner1/1200/360" alt="星际开仓季活动横幅">
+                    <div class="carousel-text">
+                        <h3>星际开仓季</h3>
+                        <p>全星系优质星球，限时入驻</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/banner2/1200/360" alt="冰晶世界深度探索活动横幅">
+                    <div class="carousel-text">
+                        <h3>冰晶世界·深度探索</h3>
+                        <p>千米冰壳之下，藏着整片地下海洋</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/banner3/1200/360" alt="星仓回收计划活动横幅">
+                    <div class="carousel-text">
+                        <h3>星仓回收计划</h3>
+                        <p>闲置星球九折回收，随时变现</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-btn prev" id="prevBtn">‹</button>
+            <button class="carousel-btn next" id="nextBtn">›</button>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </div>
+
+    <div class="container">
         <div class="search-area">
             <h2>浩瀚宇宙，挑选属于你的星球✨</h2>
             <div class="search-box">
@@ -41,6 +74,77 @@
 <script src="data.js"></script>
 <script>
 renderNav();
+
+/* ================= 轮播图 ================= */
+const carousel = document.getElementById("carousel");
+const carouselTrack = document.getElementById("carouselTrack");
+const carouselDots = document.getElementById("carouselDots");
+const slideCount = carouselTrack.children.length;
+let currentSlide = 0;
+let autoTimer = null;
+
+// 根据图片数量生成对应个数的小圆点
+for (let i = 0; i < slideCount; i++) {
+    const dot = document.createElement("span");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dot.addEventListener("click", function () {
+        goToSlide(i);
+    });
+    carouselDots.appendChild(dot);
+}
+
+// 切换到第 index 张，越界时首尾循环
+function goToSlide(index) {
+    if (index < 0) index = slideCount - 1;
+    if (index >= slideCount) index = 0;
+    currentSlide = index;
+
+    carouselTrack.style.transform = "translateX(-" + index * 100 + "%)";
+
+    const dots = carouselDots.children;
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i === index ? "dot active" : "dot";
+    }
+}
+
+function nextSlide() {
+    goToSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+    goToSlide(currentSlide - 1);
+}
+
+// 自动播放，每 3 秒切一张
+function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(nextSlide, 3000);
+}
+
+function stopAuto() {
+    if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+    }
+}
+
+document.getElementById("nextBtn").addEventListener("click", function () {
+    nextSlide();
+    startAuto();
+});
+
+document.getElementById("prevBtn").addEventListener("click", function () {
+    prevSlide();
+    startAuto();
+});
+
+// 鼠标移到轮播图上暂停，移开继续
+carousel.addEventListener("mouseenter", stopAuto);
+carousel.addEventListener("mouseleave", startAuto);
+
+startAuto();
+
+/* ================= 星球列表 ================= */
 
 function renderPlanets(list) {
     const grid = document.getElementById("gridWrap");
